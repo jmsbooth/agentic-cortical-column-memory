@@ -1,8 +1,9 @@
-\section{Preregistration summary}
+\section{Protocol history and prospective commitments}
+\label{sec:protocol-history}
 
-This appendix summarizes the revised protocol. The YAML and JSON files in \texttt{preregistration/} are authoritative for execution.
+The following v0.1.0 commitments are retained as historical registration information, not an executable empirical plan. The YAML and JSON files in \texttt{preregistration/} preserve that version. They must not be conflated with CCM-EMP-002 v0.2.0, which is prospective, unfrozen, and intended to supersede the historical design following qualification and a prospective freeze.
 
-\subsection{Registered hypotheses}
+\subsection{Historical v0.1.0 hypotheses}
 
 \scriptsize
 \begin{longtable}{p{0.09\linewidth}p{0.78\linewidth}}
@@ -23,10 +24,18 @@ H10 & Exploratory: independent CCM-equipped agents exchange bounded memory-deriv
 \end{longtable}
 \normalsize
 
-\subsection{Analysis commitments}
+\subsection{Historical v0.1.0 analysis commitments}
 
-Three independent seeds and ten instances per task class are registered. Primary metrics are recall precision/recall, state reconstruction, temporal accuracy, relation accuracy, provenance accuracy, contradiction preservation, false-memory rate, stale-state rate, and relevant-context density. Report raw effects, 95\% bootstrap confidence intervals, paired effect sizes, and practical significance; apply Holm correction across confirmatory tests; retain timeouts and failures; perform no silent outlier removal or outcome-dependent stopping.
+The historical configuration specified three independent seeds and ten instances per task class; these are not the prospective study's sample-size commitment. Primary metrics are recall precision/recall, state reconstruction, temporal accuracy, relation accuracy, provenance accuracy, contradiction preservation, false-memory rate, stale-state rate, and relevant-context density. Report raw effects, 95\% bootstrap confidence intervals, paired effect sizes, and practical significance; apply Holm correction across confirmatory tests; retain timeouts and failures; perform no silent outlier removal or outcome-dependent stopping.
 
-\subsection{Negative-results and version policy}
+\subsection{Historical negative-results and version policy}
 
 Registered results will be published whether hypotheses are supported, qualified, or rejected. A component that contributes nothing or increases resource cost will be reported. Corrections that do not alter registered elements may be v0.1.x releases with changelog entries. Changes to hypotheses, metrics, baselines, exclusions, or thresholds require a deviation record and a new protocol version. A completed empirical release requires all registered seeds, raw and processed data, generated tables and figures, matched-budget analyses, ablations, failure taxonomy, resource-quality Pareto analysis, and evidence-based abstract and conclusion updates.
+
+\subsection{Prospective CCM-EMP-002 v0.2.0}
+
+The draft protocol defines H1 as the difference in Grounded Resolution Accuracy between full CCM and the strongest eligible conventional baseline selected using pilot data. Secondary draft hypotheses address temporal accuracy (H2), provenance and evidence recall (H3), reference frames (H4), bounded columns (H5), reconciliation (H6), and resource efficiency (H7). Model-class interactions (H8), active acquisition and multi-agent composition (H9) are exploratory. These identifiers intentionally differ from v0.1.0; no historical hypothesis is silently renumbered.
+
+The draft requires independent history-level holdouts, eligible baselines, verified ablations, actual tokenizer accounting, a real-model pilot, pilot-informed power planning, and a prospective freeze of hypotheses, metrics, comparators, models, prompts, budgets, dataset commitments, sample size and scoring before confirmatory access. The unit of independence is a history, not repeated questions or seeds. Its proposed inference uses paired cluster-aware intervals, multiplicity control, and explicit benefit, harm, equivalence and inconclusive categories.
+
+The lock file under \texttt{preregistration/ccm-v0.2.0/} records \texttt{draft\_unfrozen}. Until the protocol is frozen, neither its draft decision rules nor its proposed endpoints are final confirmatory commitments. Both protocol versions and all historical smoke artifacts remain preserved. No pilot or confirmatory data have been collected in the current implementation qualification.

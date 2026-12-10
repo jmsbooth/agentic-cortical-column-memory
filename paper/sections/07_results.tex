@@ -1,12 +1,28 @@
-\section{Results status}
+\section{Software qualification and empirical status}
 
-The full registered campaign has not been executed. This release therefore does not report a scientific estimate for H1--H10 and does not claim that CCM improves memory quality. The checked-in smoke artifacts are deterministic software-validation outputs used to verify task generation, schema contracts, trace completeness, resource fields, analysis, and paper-table generation.
+No real-model pilot or confirmatory comparative study has been executed. No estimate of CCM's effect on grounded resolution, memory accuracy, reasoning, or efficiency is available. Two distinct classes of software evidence are retained: deterministic smoke artifacts from the historical harness and exact-source local qualification records for the prospective implementation.
 
-The generated table in Table~\ref{tab:smoke-memory} is intentionally labelled smoke validation. It exposes memory-oriented fields such as recall, temporal accuracy, provenance, and context tokens; it must not be interpreted as a comparison of language-model capability. A future registered run will replace protocol-state language only after all configured seeds, task instances, baselines, ablations, matched resource views, confidence intervals, effect sizes, and failure analyses are present.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Deterministic smoke-validation schema. Values are generated from the checked-in symbolic adapter and are not scientific campaign results.}
+\caption{Recorded local software qualification, not empirical observations. Test counts refer to separate source snapshots and must not be added.}
+\label{tab:qualification}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Qualification & Tested source & Passing tests \\
+\midrule
+Phase 1A: boundary and preflight & \texttt{2222e947} & 45 \\
+Phase 1B: durable memory & \texttt{552962ec} & 90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:qualification} summarizes the repository's exact-head attestations. Both attestations report passing eight local regression stages, including intentional rejection of ineligible registered runs. The Phase 1B evidence covers cross-process crash/restart recovery, atomic rollback, scoped namespaces, world-time and known-at queries, schema integrity, visible ingestion, engine injection, and future-effective supersession. These records are software validation evidence; they do not establish recall superiority, robustness against arbitrary adversarial workloads, or production readiness.
+
+The historical smoke results in Table~\ref{tab:smoke-memory} verify the deterministic task/trace, metrics, analysis, and paper-generation pipeline. Because the symbolic adapter has oracle access and the comparator paths are not faithful implementations, the displayed values cannot support scientific comparisons. They are retained for reproducibility rather than interpreted as effects. The prospective study remains unfrozen and unexecuted.
+
+\begin{table}[htbp]
+\centering
+\caption{Historical deterministic smoke-validation output. Values are generated from the symbolic adapter with oracle access and placeholder comparators; they are not scientific campaign results.}
 \label{tab:smoke-memory}
 \input{tables/smoke_summary.tex}
 \end{table}

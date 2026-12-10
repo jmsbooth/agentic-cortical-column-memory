@@ -1,26 +1,36 @@
 \section{Reference implementation}
 
-The repository is a standard-library-only Python reference implementation. The conceptual boundaries are explicit even where the v0.1.0 directory layout remains compact:
+The reference implementation uses the Python standard library and separates the agent runtime from memory storage, modeling, retrieval, reconciliation, and evaluation. Its implemented components include:
 
 \begin{description}
-  \item[\texttt{ccm/schemas}.] Stable contracts for observations, relations, state, hypotheses, transitions, predictions, votes, actions, and column state.
-  \item[\texttt{ccm/memory}.] Append-only observation history, temporal queries, supersession, and provenance-bearing write/retrieve operations.
-  \item[\texttt{ccm/recall}.] Bounded lexical recall, current-state selection, conflict visibility, and context assembly.
+  \item[\texttt{ccm/schemas}.] Contracts for observations, relations, state, hypotheses, transitions, predictions, votes, actions, and column state.
+  \item[\texttt{ccm/memory}.] In-memory control and durable SQLite observation history, temporal queries, supersession, provenance, and recall operations.
+  \item[\texttt{ccm/recall}.] Bounded lexical recall, state selection, conflict visibility, and context assembly.
   \item[\texttt{ccm/reference\_frames}.] Valid state transitions and frame/location constraints.
-  \item[\texttt{ccm/column}.] Bounded local modeling-unit interface. A column is not an agent.
+  \item[\texttt{ccm/column}.] Bounded local modeling-unit interface; a column is not an agent.
   \item[\texttt{ccm/consensus}.] Reconciliation outcomes and optional structured quorum voting.
   \item[\texttt{ccm/active\_evidence}.] Information-gain-per-cost action selection.
-  \item[\texttt{ccm/adapters}.] Provider-neutral model adapter contract, including an injected JSON-boundary LLM adapter with no network dependency.
-  \item[\texttt{ccm/orchestration}.] Local execution loop that records recall, context assembly, reconciliation, optional action, and explicit termination.
-  \item[\texttt{experiments} and \texttt{evaluation}.] Deterministic task worlds, M0--M6 controls, CCM ablations, manifests, memory metrics, resource accounting, and statistical utilities.
+  \item[\texttt{ccm/adapters} and \texttt{ccm/empirical}.] Provider-neutral model interfaces, allowlisted model-visible case contracts, and validated citation identifiers.
+  \item[\texttt{ccm/orchestration}.] Local execution loop with injectable memory factory, recall, context assembly, reconciliation, optional action, and explicit termination.
+  \item[\texttt{evaluation} and \texttt{experiments}.] Evaluator-only schemas, preflight gates, deterministic task worlds, symbolic smoke controls, manifests, metrics, and statistical utilities.
 \end{description}
 
-The symbolic \texttt{ToyModel} is intentionally deterministic and inspectable. It supports unit, invariant, integration, and smoke validation; it is not described as a language-model result. An actual model can implement the injected adapter interface while preserving the observation/provenance boundary.
+\subsection{Durable memory and temporal semantics}
 
-\subsection{Testing surface}
+The Phase 1B backend, \texttt{SQLiteMemoryStore}, stores immutable observations in a local SQLite database scoped by agent and column identifiers. It supports reopening the database in a separate process, atomic observation batches and supersession links, rollback, history and current-state queries, recall, and provenance trace operations. The store uses write-ahead logging, full synchronous writes, foreign-key enforcement, and schema version checks. The original in-memory backend remains a control. Injecting a memory factory into the agent engine separates persistent memory lifetime from individual reasoning calls without making columns autonomous agents.
 
-Tests cover immutable observations, duplicate handling, required provenance, hypothesis/observation separation, historical and current queries, supersession, late temporal validity, valid and invalid reference-frame transitions, and column isolation. They also cover agreement, complementary evidence, contradiction, unknown and unresolved outcomes, bounded recall, distractor rejection, multi-hop state, provenance return, bounded context assembly, deterministic task generation, manifests, and generated smoke record shape.
+World-time validity and system-time knowledge are separate query dimensions. A late-recorded event can contribute to the historical view at its effective time while remaining absent from a view restricted to an earlier knowledge time. Future-effective supersession does not prematurely suppress the preceding state. Conflicting observations remain visible unless an explicit supersession applies. Malformed or naive timestamps, invalid intervals, namespace violations, incompatible schema versions, and supersession cycles fail closed. Undated history is retained but is not treated as a temporally anchored fact.
 
-\subsection{Reproducibility}
+The scope is local storage correctness. Namespace constraints are not multi-user authorization or filesystem isolation; payload digests are not an authenticated tamper-proof ledger. Encryption at rest, distributed replication, globally consistent memory, and production backup and recovery are not established by this implementation.
 
-Every run emits JSONL records and a manifest with configuration hash, protocol version, model and task version, seed, hardware metadata, Git commit, timestamps, resource fields, structured trace, and output path. The repository contains no hosted credentials and the smoke path has no network dependency.
+\subsection{Model/evaluator isolation}
+
+Phase 1A introduces separate model-visible and evaluator-only case types. The empirical adapter accepts an allowlisted \texttt{ModelVisibleCase}, validates case-scoped citation identifiers, and excludes gold answers and grading metadata. Candidate ordering is derived independently of gold. The evaluator owns the hidden answer and acceptable evidence paths. Boundary fixtures vary evaluator gold without changing model-visible output bytes. Durable ingestion through \texttt{write\_visible\_case} revalidates the visible case and stores observations as unvalidated evidence; generic observation writes remain a trusted environment/importer interface.
+
+The legacy \texttt{ToyModel} has direct access to answer information, and legacy candidate ordering and support features can reveal the answer. M3--M5 are symbolic stand-ins rather than independent empirical implementations. These paths are deliberately retained for deterministic software validation only. Both preflight and the legacy runner block registered execution, and a real model identifier alone does not make the prospective pipeline eligible.
+
+\subsection{Qualification and reproducibility}
+
+Local qualification records are retained in the repository under \texttt{evidence/ccm-v0.2.0/}. Phase 1A recorded 45 passing discovered tests against source commit \texttt{2222e947}; Phase 1B recorded 90 against \texttt{552962ec}, including restart recovery, transaction rollback, isolation, bitemporal queries, schema integrity, visible ingress, and engine memory injection. The latter includes regression coverage for a corrected future-effective supersession defect. These are separate qualification snapshots, not additive test counts. The accompanying attestations, manifests, raw logs, and SHA-256 inventories identify the exact tested revisions and invocations.
+
+The smoke runner emits JSONL and manifests with configuration, source, model/task identifiers, seeds, hardware metadata, resource fields, and trace references. The prospective empirical runner and measurement pipeline require additional qualification and must not inherit the smoke adapter's oracle access or approximate token counts. The evidence establishes tested local contracts, not model-backed capability or comparative effectiveness.

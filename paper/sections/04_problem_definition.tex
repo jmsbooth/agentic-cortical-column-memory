@@ -23,7 +23,7 @@ The conceptual schema distinguishes six object classes:
 
 \subsection{Historical and current state}
 
-Historical observations and current model state are not equivalent. If Device A is owned by User X at $T_1$ and reassigned to User Y at $T_2$, CCM retains both observations while the current interpretation resolves to User Y. The implementation represents this distinction with validity intervals and supersession metadata; a late-arriving observation is appended rather than overwriting the event history.
+Historical observations and current model state are not equivalent. If Device A is owned by User X at $T_1$ and reassigned to User Y at $T_2$, CCM retains both observations while the current interpretation resolves to User Y. The implementation represents this distinction with validity intervals and explicit supersession links; a late-arriving observation is appended rather than overwriting the event history. The durable backend distinguishes world time $T$ (when the observation applies) from knowledge time $K$ (when the observation or supersession was recorded). A historical query at $T$ returns temporally anchored observations valid at that time, including conflicts; restricting the query to $K$ excludes evidence not yet recorded. A current-state query at $(T,K)$ derives the unsuperseded view using only supersessions known by $K$ and effective at $T$. Undated evidence remains in raw history and may inform the present view, but cannot establish historical truth at an arbitrary time. This separation is implemented for local memory, not a claim of global temporal consistency.
 
 \subsection{Recall and context assembly}
 

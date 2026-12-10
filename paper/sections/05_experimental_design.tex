@@ -1,63 +1,67 @@
-\section{Preregistered evaluation protocol}
+\section{Evaluation protocols and prospective study}
 
-The authoritative registration is in \texttt{preregistration/}. The full configuration is the v0.1.0 file under \texttt{registered-configs/}; the smoke configuration is separate and is not a substitute for the campaign. The primary comparison is memory quality under matched task, history, model, and resource conditions.
+\subsection{Registration history and execution boundary}
 
-\subsection{Primary memory baselines}
+The historical v0.1.0 registration is retained in \texttt{preregistration/}, including its original hypothesis and metric definitions and registered configuration. It predates the validity repairs and has not been executed as an empirical study. Its deterministic harness exposes oracle information and includes symbolic comparator stand-ins. The current preflight and legacy runner reject non-smoke execution; the historical registration is a provenance record, not an eligible empirical configuration.
 
-\scriptsize
+CCM-EMP-002, the prospective v0.2.0 protocol published on October 21, 2026, is specified in \texttt{preregistration/ccm-v0.2.0/PROTOCOL.md}. Its lock metadata explicitly states that it is a draft and remains unfrozen. It is intended to supersede the earlier unexecuted study design only after correctness qualification, pilot calibration, power planning, and an immutable prospective freeze. Neither protocol has produced real-model comparative results. Appendix~\ref{sec:protocol-history} distinguishes their commitments.
+
+\subsection{Primary memory conditions}
+
+The prospective study pairs one agent and one memory system per condition. Raw histories, questions, available tools, answer schema, model revision, decoding settings, and resource ceilings are matched. Memory ingestion and retrieval may differ, but their costs must be included.
+
 \begin{longtable}{@{}p{0.16\linewidth}p{0.74\linewidth}@{}}
 \toprule
-ID & Definition \\
+ID & Prospective condition \\
 \midrule
-M0 & No persistent memory; current task context only. \\
-M1 & Full-history memory. \\
-M2 & Periodically summarized textual memory. \\
-M3 & Vector-similarity retrieval over historical observations. \\
-M4 & Structured key/value or episodic memory. \\
-M5 & Knowledge-graph memory where practical. \\
-M6 & Full CCM: bounded local models, frames, history, recall, reconciliation, and optional active evidence. \\
-M7 & CCM plus an optional ontology substrate; exploratory if implemented. \\
+M0 & No persistent memory; current question only. \\
+M1 & Full chronological history; report context overflow. \\
+M2 & Competent rolling summary, calibrated on pilot data. \\
+M3a & Lexical BM25 or full-text retrieval. \\
+M3b & Actual embedding/vector retrieval with metadata filtering. \\
+M4 & Durable structured episodic or key/value memory. \\
+M5 & Temporal knowledge graph with typed relations and traversal. \\
+M6 & Full CCM: bounded local models, frames, temporal history, recall, and reconciliation. \\
 \bottomrule
 \end{longtable}
-\normalsize
 
-The deterministic v0.1.0 adapter implements transparent symbolic controls for M0--M6. It does not claim to be a learned summarizer, embedding model, or production knowledge graph. The full registered campaign should use explicit model/runtime implementations where resources permit.
+The design also includes a strong single structured temporal store without columns, an optional mature published memory system, and a separate diagnostic oracle-retrieval reader ceiling. Oracle evidence is never available to evaluated memory methods. The baseline registry currently marks all legacy conditions as ineligible for confirmatory use; independent implementation and qualification are outstanding. M7 (ontology integration) belongs to the historical exploratory matrix, not the prospective primary comparison.
 
 \subsection{CCM ablations}
 
-\begin{longtable}{@{}p{0.25\linewidth}p{0.65\linewidth}@{}}
+\begin{longtable}{@{}p{0.27\linewidth}p{0.63\linewidth}@{}}
 \toprule
 Ablation & Removed or changed mechanism \\
 \midrule
 \texttt{CCM-NoRF} & Explicit reference-frame constraints. \\
-\texttt{CCM-NoModules} & Multiple bounded columns; one local module remains. \\
+\texttt{CCM-NoModules} & Multiple bounded columns; a single model remains. \\
 \texttt{CCM-NoTemporal} & Temporal recall and current-state constraints. \\
-\texttt{CCM-NoReconciliation} & Reconciliation-driven structured commit. \\
+\texttt{CCM-NoReconciliation} & Reconciliation mechanism. \\
 \texttt{CCM-NoActive} & Active evidence acquisition. \\
-\texttt{CCM-FlatLedger} & Frame-aware organization; flat structured-ledger comparison. \\
+\texttt{CCM-FlatLedger} & Frame-aware organization; flat structured ledger. \\
 \bottomrule
 \end{longtable}
 
-\subsection{Memory task classes}
+Ablation fidelity must be demonstrated throughout the affected ingestion, storage, recall, and response paths. A changed output label alone is insufficient. A representation-parity diagnostic can supply common normalized events to structured comparators and CCM to separate organizational effects from extraction quality.
 
-The deterministic suite prioritizes persistent factual recall, temporal state, relational recall, conflicting evidence, state replacement/supersession, provenance recall, cross-frame integration, distractor resistance, long-horizon continuity, active evidence, incomplete information, and pure reasoning control. Each task has a stable ID, hidden answer, candidate hypotheses, explicit observations or actions, and required evidence where applicable.
+\subsection{Tasks and measurement}
 
-\subsection{Metrics}
+The prospective holdout is constructed at the independent history or scenario level, with disjoint development, pilot, and confirmatory histories and template families. Four primary task families cover long-horizon factual recall; temporal validity, supersession, and late arrival; relational and cross-frame reasoning; and conflicting or missing evidence with distractors and appropriate abstention. Positive and negative controls test whether the assay can discriminate success from failure.
 
-Primary metrics are recall precision, recall recall, state reconstruction accuracy, temporal accuracy, relation accuracy, provenance accuracy, contradiction preservation, false-memory rate, stale-state rate, and relevant-context density. Secondary metrics include downstream task success, unsupported-memory rate, context tokens, retrieval/update latency, storage bytes, relation count, index size, candidates examined, communication, calibration, abstention, unresolved outcomes, and failure taxonomy. Smoke tables expose these fields but do not constitute campaign results.
+The draft primary endpoint is Grounded Resolution Accuracy (GRA): a question scores one if the answer is correct with admissible sufficient citations from the ingested history, or if the system correctly abstains on a genuinely unanswerable question. Incorrect or unsupported answers, invalid citations, inappropriate abstention, timeouts, and protocol failures score zero. Gold answers specify acceptable variants and sufficient evidence paths. The proposed primary contrast is full CCM against the strongest eligible conventional baseline selected on pilot data before confirmatory outcomes are accessed.
 
-\subsection{Model scale and composition}
+Secondary measures include temporal and supersession accuracy, provenance correctness, recall precision and recall, unsupported or fabricated memory, contradiction handling, context efficiency, storage, retrieval latency, and ingestion and inference cost. External benchmarks assess generalization separately from controlled confirmatory tasks. The benchmark revision, license, scoring and selection must be fixed prospectively; no external benchmark has yet been run.
 
-Model scale is a secondary dimension. Where practical, the same memory architecture should be evaluated across small local, larger open, and hosted/frontier model classes, measuring relative improvement from each model's baseline memory condition rather than asking whether a small model catches a frontier model. Multi-agent composition is exploratory: independent CCM-equipped agents may exchange bounded memory-derived state without requiring a shared global store.
+\subsection{Resource and model controls}
 
-\subsection{Resource accounting}
+The primary study uses one anchor model revision with a common tokenizer, prompts, quantization, decoding parameters, tools, answer format, and resource ceilings. Matched-budget comparisons and a cost/quality frontier account separately for ingestion, indexing, retrieval, answer generation, storage, latency, and model calls. Token budgets must use the actual model tokenizer. Unavailable measurements remain unavailable, not zero. Model-scale interaction and multi-agent composition are secondary or exploratory dimensions, not the primary test of the internal memory architecture.
 
-The harness records model invocations, input/output tokens, wall-clock latency, communication, bytes stored, object and relation counts, index size, recall candidates examined, context tokens produced, retrieval latency, update cost, and unavailable hardware/energy/API fields. Pareto analysis therefore compares memory quality against storage, retrieval latency, context, and compute.
+\subsection{Prospective statistical plan}
 
-\subsection{Statistical decision rules}
+The independent unit is a history or scenario, with questions and decoding seeds nested within it. The proposed analysis pairs histories across methods and uses stratified cluster-level bootstrap intervals and a cluster-aware sensitivity analysis. Sample size is not fixed: pilot estimates and reproducible power simulations are required before freeze, targeting at least 80\% power, preferably 90\%, for a five-percentage-point primary effect under the planned two-sided 0.05 test.
 
-The unit of analysis is a task instance, paired by task ID and seed. The registered configuration uses three independent seeds and ten instances per task class. The analysis reports raw differences, 95\% percentile bootstrap confidence intervals using 10,000 resamples, paired effect sizes, and Holm correction across confirmatory comparisons. A minimum practically meaningful difference is 0.05 on the relevant bounded metric. Failures and timeouts remain in denominators; there is no silent outlier removal or outcome-dependent stopping.
+The draft decision rule distinguishes evidence of benefit (lower 95\% confidence bound above zero and point estimate at least five percentage points), evidence of harm (upper bound below zero and point estimate at most minus five points), practical equivalence (an appropriately powered equivalence test with its 90\% interval inside the predeclared five-point margins), and inconclusive or smaller effects. A benefit classification does not establish that the true effect exceeds five points. Non-significance is not equivalence. The frozen analysis must control multiplicity for secondary confirmatory comparisons and retain all valid negative results, failures, and timeouts.
 
-\subsection{Negative results and provenance}
+\subsection{Execution gates}
 
-All registered instances, unresolved states, contradictions, abstentions, timeouts, and unavailable resource measurements remain in the analysis. Run manifests record configuration hash, Git commit, model/task versions, seed, hardware, timestamp, and raw output. Private chain-of-thought is neither required nor stored. The protocol makes no claim until the full campaign replaces the smoke status with traceable results.
+Phase 1A has qualified the local model/evaluator boundary and Phase 1B has qualified the local durable-memory contracts. These are software verification gates. Independent baselines, end-to-end ablation and measurement qualification, a real-model pilot, power planning, and prospective freeze are outstanding. After freeze, confirmatory execution, blinded scoring, external generalization, and independent reproduction must retain complete traceable evidence. Changes after freeze require an explicit amendment; unfavorable valid results are never replaced by reruns. The draft protocol, not this manuscript summary, defines the prospective execution requirements.

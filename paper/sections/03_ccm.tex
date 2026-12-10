@@ -99,7 +99,7 @@ The agent-facing interface is:
 recall(query, current_context, budget)
 \end{verbatim}
 
-The result contains relevant observations, current state, supporting IDs, temporal context, provenance, unresolved conflicts, hypotheses, confidence, and an auditable token count. Context assembly converts that result into bounded model input. The experimental harness measures recall precision, recall, provenance coverage, relevant-context density, context tokens, candidate count, retrieval latency, and update cost. CCM does not assume that raw memory is copied into the prompt.
+The result contains relevant observations, current state, supporting IDs, temporal context, provenance, unresolved conflicts, hypotheses, confidence, and a context-budget measurement. The symbolic harness uses approximate counts; hard limits in actual model-token units remain a prospective empirical requirement. Context assembly converts that result into bounded model input. The experimental harness measures recall precision, recall, provenance coverage, relevant-context density, context tokens, candidate count, retrieval latency, and update cost. CCM does not assume that raw memory is copied into the prompt.
 
 \subsection{Reconciliation rather than voting}
 
@@ -111,7 +111,7 @@ When recalled state is incomplete or contradictory, a column may identify a miss
 
 \subsection{Primary algorithm}
 
-Algorithm~\ref{alg:ccm} is implementation-independent pseudocode. It makes recall, reconciliation, temporal history, and disagreement explicit.
+The following implementation-independent pseudocode makes recall, reconciliation, temporal history, and disagreement explicit. Table~\ref{tab:ccm-outcomes} summarizes the possible outcomes.
 
 \begin{enumerate}
   \item Initialize an agent's bounded columns, reference frames, append-only memory, and run manifest.
@@ -127,7 +127,7 @@ Algorithm~\ref{alg:ccm} is implementation-independent pseudocode. It makes recal
 \begin{table}[t]
 \centering
 \caption{CCM outcomes.}
-\label{alg:ccm}
+\label{tab:ccm-outcomes}
 \begin{tabular}{ll}
 \toprule
 Outcome & Meaning \\

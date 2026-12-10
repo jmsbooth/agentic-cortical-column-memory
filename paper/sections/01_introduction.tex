@@ -9,7 +9,7 @@ This paper asks whether persistent agent memory should be organized primarily as
 The central question is:
 
 \begin{quote}
-Does structured modular world-state memory improve relevant recall, temporal consistency, relational reconstruction, provenance, and downstream agent performance compared with conventional memory architectures under matched task and resource conditions?
+Do bounded, reference-frame-relative local world models with evidence-preserving reconciliation improve grounded resolution and downstream agent performance relative to equivalently expressive structured memory under matched information, model, and resource conditions?
 \end{quote}
 
 The Thousand Brains literature motivates the design vocabulary of local models, reference-frame-relative structure, partial representations, and active interaction \citep{hawkins2017columns,hawkins2019framework}. CCM makes an engineering interpretation of selected principles. It does not claim that a software column is a cortical column, that the implementation reproduces neuroscience, or that TBT is necessary for the architecture to be useful.
@@ -21,16 +21,16 @@ The contributions of this release are:
 \begin{enumerate}
   \item a memory-first CCM architecture in which an agent may contain multiple bounded columns;
   \item explicit contracts for observations, relations, state, hypotheses, transitions, predictions, reference frames, temporal validity, recall, context assembly, and reconciliation;
-  \item a dependency-free reference implementation with a deterministic symbolic adapter and a provider-neutral model adapter interface;
-  \item a preregistered evaluation matrix centered on conventional memory baselines, memory-specific tasks, memory-quality metrics, resource costs, and component ablations; and
-  \item a reproducible validation harness that emits provenance-bearing traces and machine-readable manifests without fabricated campaign results.
+  \item a standard-library Python reference implementation with durable SQLite memory, bitemporal queries, a deterministic symbolic adapter, and a provider-neutral model interface;
+  \item an explicit model/evaluator boundary, software qualification evidence, and preflight gates that block ineligible empirical execution; and
+  \item a preserved historical registration and a prospective comparative design centered on strong memory baselines, memory-specific tasks, resource costs, ablations, and negative-result reporting.
 \end{enumerate}
 
 Small-model efficiency and multi-agent composition remain useful secondary questions. A multi-agent system may place one independent CCM instance inside each agent, but CCM itself does not define that topology. Similarly, a stronger or frontier model is another model class for measuring interaction effects, not the target that CCM is expected to catch.
 
 \subsection{Research questions}
 
-The preregistered questions are:
+The architectural questions motivating the historical and prospective protocols are:
 
 \begin{description}
   \item[RQ1 -- memory quality.] Does CCM improve retrieval and reconstruction of relevant historical state?
@@ -43,4 +43,4 @@ The preregistered questions are:
   \item[RQ8 -- composition.] Exploratorily, can independent CCM-equipped agents exchange bounded memory-derived state without shared global memory?
 \end{description}
 
-The release is therefore a technical research artifact and preregistered protocol. The full campaign is pending, and all checked-in smoke measurements are software validation rather than evidence for these hypotheses.
+The manuscript is a technical research artifact with a qualified reference implementation and a prospective empirical design. These questions motivate the architecture; hypothesis identifiers and analysis commitments belong to their respective protocol versions. The full campaign is pending. Smoke measurements and qualification results establish software behavior, not comparative memory effectiveness.
