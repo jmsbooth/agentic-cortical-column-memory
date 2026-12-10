@@ -10,7 +10,7 @@ The Thousand Brains Project and its Monty implementation are a separate, evolvin
 
 \subsection{HTM and sparse distributed representations}
 
-Hierarchical Temporal Memory is an algorithmic lineage associated with sparse distributed representations, sequence memory, and cortical-learning algorithms \citep{ahmad2016sdr,numenta2010htm}. A dense or sparse vector embedding is not automatically an SDR. The v0.1.0 implementation uses structured symbolic relations and no SDR implementation claim.
+Hierarchical Temporal Memory is an algorithmic lineage associated with sparse distributed representations, sequence memory, and cortical-learning algorithms \citep{ahmad2016sdr,numenta2010htm}. A dense or sparse vector embedding is not automatically an SDR. The reference implementation uses structured symbolic relations and no SDR implementation claim.
 
 \subsection{LLM memory architectures}
 
@@ -22,7 +22,7 @@ Retrieval-augmented generation demonstrates how external retrieval can support k
 
 \subsection{World models and active information}
 
-World-model work shows how learned systems can maintain compressed spatial and temporal representations of an environment \citep{ha2018worldmodels}. CCM uses ``world model'' cautiously: its implementation provides state-transition and prediction contracts, but the v0.1.0 symbolic harness does not establish a learned world model. Active evidence is treated as an information-acquisition policy that selects observations when memory state is incomplete or contradictory.
+World-model work shows how learned systems can maintain compressed spatial and temporal representations of an environment \citep{ha2018worldmodels}. CCM uses ``world model'' cautiously: its implementation provides state-transition and prediction contracts, but the deterministic symbolic harness does not establish a learned world model. Active evidence is treated as an information-acquisition policy that selects observations when memory state is incomplete or contradictory.
 
 \subsection{Multi-agent inference and test-time computation}
 

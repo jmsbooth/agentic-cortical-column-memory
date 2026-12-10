@@ -17,6 +17,8 @@ jobs:
           python-version: "3.11"
       - name: Compile Python modules
         run: python -m compileall -q ccm experiments evaluation
+      - name: Check Semantic Versioning metadata and manuscript separation
+        run: python scripts/check_version.py
       - name: Run tests
         run: python -m unittest discover -s tests -t . -v
       - name: Run deterministic smoke test

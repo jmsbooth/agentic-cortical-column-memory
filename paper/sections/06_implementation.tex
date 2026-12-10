@@ -1,6 +1,6 @@
 \section{Reference implementation}
 
-The repository is a standard-library-only Python reference implementation. The conceptual boundaries are explicit even where the v0.1.0 directory layout remains compact:
+The repository is a standard-library-only Python reference implementation. The conceptual boundaries are explicit even where the original directory layout remains compact:
 
 \begin{description}
   \item[\texttt{ccm/schemas}.] Stable contracts for observations, relations, state, hypotheses, transitions, predictions, votes, actions, and column state.
@@ -16,6 +16,18 @@ The repository is a standard-library-only Python reference implementation. The c
 \end{description}
 
 The symbolic \texttt{ToyModel} is intentionally deterministic and inspectable. It supports unit, invariant, integration, and smoke validation; it is not described as a language-model result. An actual model can implement the injected adapter interface while preserving the observation/provenance boundary.
+
+\subsection{Durable memory and evaluator isolation}
+
+The reference implementation additionally provides a SQLite-backed persistent
+observation store with transactional updates, per-agent and per-column namespaces,
+versioned schema validation, and separate event-time and knowledge-time queries.
+The current state can be reconstructed without deleting the historical observations;
+late-arriving records and future-effective supersession remain distinguishable.
+A separately validated model-visible input contract prevents the evaluator's
+answer key from entering the agent's memory or recall requests. These mechanisms
+are covered by local software-correctness tests and are not evidence of improved
+memory effectiveness relative to other methods.
 
 \subsection{Testing surface}
 

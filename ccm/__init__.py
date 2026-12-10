@@ -5,7 +5,7 @@ contracts and a deterministic symbolic adapter for the repository smoke test;
 it is not a claim that a symbolic adapter is a language-model result.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 from ccm.schemas.models import (
     ActionResult,

@@ -8,26 +8,20 @@ if [[ -x "$bundled_tectonic" ]]; then
 elif command -v tectonic >/dev/null 2>&1; then
   tectonic_bin="$(command -v tectonic)"
 else
-  echo "No Tectonic binary found; install Tectonic or set CCM_TECTONIC_BIN." >&2
-  exit 1
+  tectonic_bin=""
 fi
 tectonic_bin="${CCM_TECTONIC_BIN:-$tectonic_bin}"
 mkdir -p "$repo_root/paper/build"
 cd "$repo_root/paper"
-initial_log="build/.initial-compile.log"
-rm -f "$initial_log"
-"$tectonic_bin" -X compile \
-  --keep-intermediates \
-  --outdir build \
-  --outfmt pdf \
-  --print \
-  --untrusted \
-  main.tex > "$initial_log" 2>&1
-"$tectonic_bin" -X compile \
-  --keep-intermediates \
-  --outdir build \
-  --outfmt pdf \
-  --print \
-  --untrusted \
-  main.tex
-rm -f "$initial_log"
+if [[ -n "$tectonic_bin" ]]; then
+  initial_log="build/.initial-compile.log"
+  rm -f "$initial_log"
+  "$tectonic_bin" -X compile --keep-intermediates --outdir build --outfmt pdf --print --untrusted main.tex > "$initial_log" 2>&1
+  "$tectonic_bin" -X compile --keep-intermediates --outdir build --outfmt pdf --print --untrusted main.tex
+  rm -f "$initial_log"
+elif command -v latexmk >/dev/null 2>&1; then
+  latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+else
+  echo "No Tectonic or latexmk found. Install one or set CCM_TECTONIC_BIN." >&2
+  exit 1
+fi
