@@ -5,8 +5,8 @@
 The canonical public repository is:
 
 ```bash
-git clone https://github.com/jmsbooth/cortical-column-memory.git
-cd cortical-column-memory
+git clone https://github.com/jmsbooth/agentic-cortical-column-memory.git
+cd agentic-cortical-column-memory
 ./scripts/setup
 ./scripts/run_smoke
 ./scripts/analyze results/raw/ccm-smoke-v0.1.0.jsonl
@@ -32,8 +32,8 @@ Run `./scripts/build_paper` after installing Tectonic, TeX Live, or MacTeX. The 
 
 ## Registered campaign
 
-The frozen configuration is `preregistration/registered-configs/ccm-v0.1.0.json`. `./scripts/run_registered` executes it with the dependency-free adapter. The v0.1.0 protocol is frozen only after this revision; future material changes require a protocol deviation note and version increment.
+The historical configuration `preregistration/registered-configs/ccm-v0.1.0.json` is preserved for provenance, not empirical execution. Both `./scripts/ccm_preflight --config preregistration/registered-configs/ccm-v0.1.0.json` and `./scripts/run_registered` must reject legacy nonempirical registered execution. The smoke configuration may pass as `software_validation_only`. The prospective [CCM-EMP-002 v0.2.0 protocol](../preregistration/ccm-v0.2.0/PROTOCOL.md) remains unfrozen; independent baselines and a dedicated empirical runner require qualification. See [Phase 1A](../evidence/ccm-v0.2.0/validation/exact-head-2222e947/ATTESTATION.md) and [Phase 1B](../evidence/ccm-v0.2.0/phase1b/exact-head-552962ec/ATTESTATION.md) for historical exact-source evidence.
 
-## Repository rename note
+## Repository and release status
 
-The publication specification establishes `jmsbooth/cortical-column-memory` as canonical. GitHub repository administration is external to this local source revision; until the owner completes the rename, an existing legacy clone may still resolve through `jmsbooth/agentic-cortical-column-memory`.
+The current repository is `jmsbooth/agentic-cortical-column-memory`. A formal release and any rename are separate owner decisions. The checked-in PDF is historical until a fresh build is visually inspected and committed or packaged.

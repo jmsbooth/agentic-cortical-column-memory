@@ -2,9 +2,9 @@
 
 **Cortical-Column Memory (CCM)** is a model-agnostic, agent-internal memory architecture inspired by selected computational principles associated with Thousand Brains Theory. CCM organizes persistent memory as multiple bounded local models that retain structured observations, provenance, temporal history, reference-frame context, evidence-bearing hypotheses, and reconciled state.
 
-**Release:** `v0.1.0` — architecture and preregistered evaluation protocol
-**Status:** Preprint — not peer reviewed; registered campaign pending
-**Canonical repository:** <https://github.com/jmsbooth/cortical-column-memory>
+**Status:** Architecture manuscript under revision; not peer reviewed; no empirical campaign executed
+**Protocol history:** historical `v0.1.0`; prospective, unfrozen CCM-EMP-002 `v0.2.0`
+**Canonical repository:** <https://github.com/jmsbooth/agentic-cortical-column-memory>
 
 ## Research question
 
@@ -91,7 +91,7 @@ results/              manifest-backed smoke artifacts only
 
 ## Research status
 
-`v0.1.0` publishes the architecture, reference implementation, tests, synthetic validation environments, machine-readable manifests, and preregistered protocol before the full campaign. No checked-in smoke measurement is presented as evidence for a scientific claim.
+The historical v0.1.0 protocol and smoke artifacts are preserved. Phase 1A qualified model/evaluator isolation and preflight controls (45 passing tests at `2222e947`); Phase 1B qualified durable SQLite history and bitemporal state (90 passing tests at `552962ec`). See [Phase 1A evidence](evidence/ccm-v0.2.0/validation/exact-head-2222e947/ATTESTATION.md), [Phase 1B evidence](evidence/ccm-v0.2.0/phase1b/exact-head-552962ec/ATTESTATION.md), [durable memory](docs/durable-memory.md), and the [empirical boundary](docs/empirical-boundary.md). The counts refer to distinct source revisions. No checked-in result establishes comparative effectiveness.
 
 ## Prospective empirical validation (v0.2.0 draft)
 
@@ -101,9 +101,10 @@ The [CCM Empirical Validation Protocol (CCM-EMP-002)](preregistration/ccm-v0.2.0
 
 ## Paper
 
-- [Compiled paper](paper/build/main.pdf)
+- [Historical compiled paper](paper/build/main.pdf) (predates the December revision; rebuild from LaTeX before citing)
 - [LaTeX source](paper/main.tex)
-- [Preregistration](preregistration/protocol.md)
+- [Historical v0.1.0 registration](preregistration/protocol.md)
+- [Prospective CCM-EMP-002 draft](preregistration/ccm-v0.2.0/PROTOCOL.md)
 - [Release checklist](RELEASE_CHECKLIST.md)
 
 ## Reproducing tests and experiments
@@ -118,9 +119,8 @@ Every run records configuration and task hashes, model/task versions, seed, hard
 @software{booth_ccm_2026,
   author  = {James Booth},
   title   = {Cortical-Column Memory: A Thousand-Brains-Inspired Architecture for Structured Agent Memory},
-  version = {0.1.0},
   year    = {2026},
-  url     = {https://github.com/jmsbooth/cortical-column-memory}
+  url     = {https://github.com/jmsbooth/agentic-cortical-column-memory}
 }
 ```
 

@@ -1,4 +1,6 @@
-# v0.1.0 release checklist
+# Architecture preprint release checklist
+
+Historical protocol identifiers are unchanged. Assign the publication tag and actual release date at release; this checklist does not freeze CCM-EMP-002.
 
 ## Paper and claims
 
@@ -19,14 +21,14 @@
 - [x] GitHub Actions runs tests, smoke validation, static compilation, and paper checks.
 - [ ] README and reproduction guide document clean-checkout execution and the canonical repository name.
 - [x] `CITATION.cff`, code license, paper license, and changelog are present.
-- [x] Smoke output is the only committed result artifact and is labelled as software validation.
+- [x] Historical smoke output and Phase 1A/1B evidence are labelled software validation; no empirical results are committed.
 
 ## Before publishing the tag
 
 - [ ] Review the generated PDF and the final diff.
 - [ ] Run `git diff --cached --check` after staging.
-- [ ] Tag the exact paper/repository commit as `paper-v0.1.0`.
+- [ ] Assign the approved publication tag and citation version to the exact reviewed paper/repository commit.
 - [ ] Create a GitHub release containing the PDF, source, protocol, configs, smoke output, and checksums.
 - [ ] Add a permanent archive DOI in a later manuscript version if one exists.
 - [ ] Update the website with status `Architecture and Registered Evaluation Protocol` and `Peer Review: Not peer reviewed`.
-- [ ] Complete the external GitHub repository rename from `agentic-cortical-column-memory` to `cortical-column-memory`, then update the local `origin` URL.
+- [ ] Verify canonical links and actual release metadata; if the owner elects to rename, update links and local `origin` consistently.

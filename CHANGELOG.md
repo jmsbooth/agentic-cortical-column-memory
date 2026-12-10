@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — December 2026 manuscript synchronization
+
+- Document Phase 1A evaluator isolation and Phase 1B durable SQLite/bitemporal memory, exact-source qualification evidence, and operational limits.
+- Preserve historical v0.1.0 commitments and describe the unfrozen CCM-EMP-002 v0.2.0 design separately.
+- Correct the primary algorithm reference, citation metadata, canonical links, and reproduction guidance. No empirical campaign or publication release is asserted.
+
 ## v0.1.0 pre-publication revision — September 2026
 
 Conceptual correction before the public tag, following `SPEC-CCM-PUBLICATION-001`:

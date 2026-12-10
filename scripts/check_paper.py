@@ -13,7 +13,8 @@ def main() -> int:
         "Prepared for James Booth",
         "Resource-Constrained Multi-Agent Systems",
         "TPAA integration context",
-        "agentic-cortical-column-memory",
+        "https://github.com/jmsbooth/cortical-column-memory",
+        r"\ref{alg:ccm}",
     )
     if any(marker in searchable for marker in stale_markers):
         raise SystemExit("stale publication placeholder found")
@@ -23,6 +24,10 @@ def main() -> int:
         "sections/04_problem_definition",
         "sections/05_experimental_design",
         "fig:multi-agent",
+        "tab:ccm-outcomes",
+        "sec:protocol-history",
+        "CCM-EMP-002",
+        "552962ec",
         "refs",
     ):
         if required not in searchable:
