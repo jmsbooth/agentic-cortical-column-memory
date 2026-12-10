@@ -1,0 +1,96 @@
+name: Publish manually approved SemVer release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact VERSION to publish (for first publication use 1.0.0)"
+        required: true
+        type: string
+      publication_clearance:
+        description: "Confirm you personally verified IP, independence, attribution and publication authorization"
+        required: true
+        type: choice
+        options:
+          - not-cleared
+          - confirmed-approved
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ inputs.publication_clearance == 'confirmed-approved' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: semver-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ensure PDF extraction tool is available
+        shell: bash
+        run: |
+          if ! command -v pdftotext >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+      - name: Validate exact release commit and numeric version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$REQUESTED_VERSION" = "$(cat VERSION)" || { echo 'Requested version mismatches VERSION'; exit 1; }
+          test "$(git rev-parse HEAD)" = "$(gh api repos/$GITHUB_REPOSITORY/branches/main --jq '.commit.sha')" || { echo 'main moved, do not tag stale source'; exit 1; }
+          python3 scripts/check_version.py --pdf paper/build/main.pdf
+          test -z "$(git status --porcelain)" || { echo 'Unexpected dirty checkout'; exit 1; }
+          # Do not create an accidental duplicate or move an immutable release tag.
+          if git show-ref --tags --verify --quiet "refs/tags/v${REQUESTED_VERSION}"; then
+            echo 'Version already tagged. Never reuse or overwrite a release version.'
+            exit 1
+          fi
+      - name: Run full release qualification suite
+        run: |
+          set -euo pipefail
+          python3 -m compileall -q ccm experiments evaluation tests scripts
+          python3 -m unittest discover -s tests -t . -v
+          ./scripts/run_smoke --output-dir /tmp/ccm-release-smoke
+          python3 scripts/check_smoke.py /tmp/ccm-release-smoke/ccm-smoke-v0.1.0.jsonl
+          python3 scripts/check_paper.py
+          python3 scripts/check_version.py --pdf paper/build/main.pdf
+      - name: Assemble immutable release assets and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ccm-release
+          cp paper/build/main.pdf /tmp/ccm-release/main.pdf
+          git rev-parse HEAD > /tmp/ccm-release/SOURCE_SHA.txt
+          tar -czf /tmp/ccm-release/paper-source.tar.gz -C paper main.tex sections tables refs.bib refs.bbl LICENSE
+          cp VERSION /tmp/ccm-release/VERSION
+          (cd /tmp/ccm-release && sha256sum SOURCE_SHA.txt VERSION paper-source.tar.gz main.pdf > SHA256SUMS.txt)
+      - name: Create immutable release tag and publish assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "v${REQUESTED_VERSION}" -m "CCM ${REQUESTED_VERSION} formal architecture/protocol release"
+          git push origin "v${REQUESTED_VERSION}"
+          gh release create "v${REQUESTED_VERSION}" \
+            /tmp/ccm-release/main.pdf \
+            /tmp/ccm-release/paper-source.tar.gz \
+            /tmp/ccm-release/SOURCE_SHA.txt \
+            /tmp/ccm-release/SHA256SUMS.txt \
+            --title "CCM ${REQUESTED_VERSION} — architecture and evaluation protocol" \
+            --notes-file RELEASE_NOTES.md \
+            --verify-tag

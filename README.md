@@ -2,9 +2,9 @@
 
 **Cortical-Column Memory (CCM)** is a model-agnostic, agent-internal memory architecture inspired by selected computational principles associated with Thousand Brains Theory. CCM organizes persistent memory as multiple bounded local models that retain structured observations, provenance, temporal history, reference-frame context, evidence-bearing hypotheses, and reconciled state.
 
-**Release:** `v0.1.0` — architecture and preregistered evaluation protocol
-**Status:** Preprint — not peer reviewed; registered campaign pending
-**Canonical repository:** <https://github.com/jmsbooth/cortical-column-memory>
+**Release candidate version:** `1.0.0` — initial formal architecture-and-protocol publication target (check [GitHub Releases](https://github.com/jmsbooth/agentic-cortical-column-memory/releases) for an actual published tag)
+**Research status:** Architecture/protocol preprint; not peer reviewed; full empirical campaign pending
+**Canonical repository:** <https://github.com/jmsbooth/agentic-cortical-column-memory>
 
 ## Research question
 
@@ -89,9 +89,13 @@ docs/                architecture, memory model, reference frames, reproduction
 results/              manifest-backed smoke artifacts only
 ```
 
+## Versioning
+
+The repository follows [Semantic Versioning 2.0.0](https://semver.org/). The initial **formal** GitHub software/research-artifact release is `1.0.0`; the manuscript is dated independently and contains no software version number. Compatible corrections increment PATCH (`1.0.1`, `1.0.2`, etc., with no arbitrary patch-number ceiling); compatible public additions increment MINOR; incompatible public API changes increment MAJOR. Research study protocol identifiers are independent of software versions. See [versioning policy](docs/versioning.md), [public API contract](docs/public-api.md) and [complete pre-release commit audit](docs/commit-audit.md).
+
 ## Research status
 
-`v0.1.0` publishes the architecture, reference implementation, tests, synthetic validation environments, machine-readable manifests, and preregistered protocol before the full campaign. No checked-in smoke measurement is presented as evidence for a scientific claim.
+The initial formal publication includes the architecture, reference implementation, tests, synthetic validation environments, machine-readable manifests, and preregistered protocol before the full campaign. No checked-in smoke measurement is presented as evidence for a scientific claim.
 
 ## Prospective empirical validation (v0.2.0 draft)
 
@@ -118,9 +122,9 @@ Every run records configuration and task hashes, model/task versions, seed, hard
 @software{booth_ccm_2026,
   author  = {James Booth},
   title   = {Cortical-Column Memory: A Thousand-Brains-Inspired Architecture for Structured Agent Memory},
-  version = {0.1.0},
+  version = {1.0.0},
   year    = {2026},
-  url     = {https://github.com/jmsbooth/cortical-column-memory}
+  url     = {https://github.com/jmsbooth/agentic-cortical-column-memory}
 }
 ```
 

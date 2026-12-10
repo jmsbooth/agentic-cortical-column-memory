@@ -13,7 +13,7 @@ def main() -> int:
         "Prepared for James Booth",
         "Resource-Constrained Multi-Agent Systems",
         "TPAA integration context",
-        "agentic-cortical-column-memory",
+        "https://github.com/jmsbooth/cortical-column-memory",
     )
     if any(marker in searchable for marker in stale_markers):
         raise SystemExit("stale publication placeholder found")

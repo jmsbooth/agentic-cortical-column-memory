@@ -1,32 +1,26 @@
-# v0.1.0 release checklist
+# Initial formal publication checklist — 1.0.0
 
-## Paper and claims
+SemVer belongs to **the GitHub release, source package, metadata, and tag**, not the manuscript or its PDF. The research artifact is an architecture-and-protocol preprint, not an effectiveness study.
 
-- [ ] Title and abstract describe the memory-first architecture/protocol release.
-- [x] Authorship, date, version, repository, license, and peer-review status are explicit.
-- [x] No fabricated registered result is reported.
-- [x] TBT, TBP/Monty, HTM, and CCM are distinguished.
-- [ ] Column != agent and one-agent/multi-agent composition are explicit.
-- [ ] Reference frames, observations, relations, state, hypotheses, predictions, temporal semantics, recall, reconciliation, active evidence, invariants, and termination are defined.
-- [ ] Memory baselines M0-M6, CCM ablations, memory tasks, memory metrics, resource controls, statistics, threats, and negative-results policy are registered.
-- [ ] `paper/build/main.pdf` compiles from source without overfull/clipped content or unresolved references.
+## Authorship, evidence and interpretation
+- [x] Paper distinguishes agent-internal columns from agents and TBT inspiration from biology.
+- [x] Paper/README distinguish real-model results from deterministic software smoke tests.
+- [x] Protocol revision history preserved; prospective CCM-EMP-002 draft is not represented as a frozen/executed study.
+- [ ] Confirm formal publication authority, IP ownership, and any required employer independence/publication reviews; do not infer clearance from a passing test.
+- [ ] Manually review final PDF for layout, citations, diagrams, no software SemVer, and research claims.
 
-## Repository and validation
+## Source and compatibility
+- [x] 32 ancestral commits at pre-publication `main` audited with exact SHAs.
+- [x] `VERSION`, Python package metadata, code module and `CITATION.cff` agree.
+- [x] Versioning, public API compatibility boundary and independent protocol versioning documented.
+- [ ] Confirm all updated source links and reproduction steps using a fresh checkout.
+- [ ] CI and fresh **release-candidate exact-head** unit, negative, smoke, paper and PDF checks pass.
+- [ ] Record final diff review and GitHub release evidence/manifests.
 
-- [x] Reference implementation and deterministic task worlds are present.
-- [x] Run manifests and provenance-bearing JSONL traces are generated.
-- [x] Unit, integration, invariant, regression, and smoke tests are present.
-- [x] GitHub Actions runs tests, smoke validation, static compilation, and paper checks.
-- [ ] README and reproduction guide document clean-checkout execution and the canonical repository name.
-- [x] `CITATION.cff`, code license, paper license, and changelog are present.
-- [x] Smoke output is the only committed result artifact and is labelled as software validation.
+## GitHub publication
+- [ ] Publish immutable annotated `v1.0.0` tag at the qualified release commit.
+- [ ] Publish GitHub Release `1.0.0` with paper PDF, release notes, source archives and checksums.
+- [ ] Verify the GitHub Release assets and checksum after publication.
+- [ ] Consider a permanent DOI/Zenodo archive and site link separately.
 
-## Before publishing the tag
-
-- [ ] Review the generated PDF and the final diff.
-- [ ] Run `git diff --cached --check` after staging.
-- [ ] Tag the exact paper/repository commit as `paper-v0.1.0`.
-- [ ] Create a GitHub release containing the PDF, source, protocol, configs, smoke output, and checksums.
-- [ ] Add a permanent archive DOI in a later manuscript version if one exists.
-- [ ] Update the website with status `Architecture and Registered Evaluation Protocol` and `Peer Review: Not peer reviewed`.
-- [ ] Complete the external GitHub repository rename from `agentic-cortical-column-memory` to `cortical-column-memory`, then update the local `origin` URL.
+The unchecked administrative and human-review items are **not** automatically satisfied by CI; they remain visible gates even when automated release mechanics are configured.

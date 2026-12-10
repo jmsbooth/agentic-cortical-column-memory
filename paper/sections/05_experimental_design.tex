@@ -1,6 +1,6 @@
 \section{Preregistered evaluation protocol}
 
-The authoritative registration is in \texttt{preregistration/}. The full configuration is the v0.1.0 file under \texttt{registered-configs/}; the smoke configuration is separate and is not a substitute for the campaign. The primary comparison is memory quality under matched task, history, model, and resource conditions.
+The original registered protocol and its configuration are preserved under \texttt{preregistration/}. A prospective revised validation protocol is separately published but remains unfrozen. Neither deterministic smoke measurements nor an unfrozen plan are evidence from a completed confirmatory campaign. The primary comparison is memory quality under matched task, history, model, and resource conditions.
 
 \subsection{Primary memory baselines}
 
@@ -21,7 +21,7 @@ M7 & CCM plus an optional ontology substrate; exploratory if implemented. \\
 \end{longtable}
 \normalsize
 
-The deterministic v0.1.0 adapter implements transparent symbolic controls for M0--M6. It does not claim to be a learned summarizer, embedding model, or production knowledge graph. The full registered campaign should use explicit model/runtime implementations where resources permit.
+The deterministic symbolic adapter implements transparent symbolic controls for M0--M6. It does not claim to be a learned summarizer, embedding model, or production knowledge graph. The full registered campaign should use explicit model/runtime implementations where resources permit.
 
 \subsection{CCM ablations}
 
@@ -44,7 +44,7 @@ The deterministic suite prioritizes persistent factual recall, temporal state, r
 
 \subsection{Metrics}
 
-Primary metrics are recall precision, recall recall, state reconstruction accuracy, temporal accuracy, relation accuracy, provenance accuracy, contradiction preservation, false-memory rate, stale-state rate, and relevant-context density. Secondary metrics include downstream task success, unsupported-memory rate, context tokens, retrieval/update latency, storage bytes, relation count, index size, candidates examined, communication, calibration, abstention, unresolved outcomes, and failure taxonomy. Smoke tables expose these fields but do not constitute campaign results.
+Primary metrics are recall precision, retrieval coverage, state reconstruction accuracy, temporal accuracy, relation accuracy, provenance accuracy, contradiction preservation, false-memory rate, stale-state rate, and relevant-context density. Secondary metrics include downstream task success, unsupported-memory rate, context tokens, retrieval/update latency, storage bytes, relation count, index size, candidates examined, communication, calibration, abstention, unresolved outcomes, and failure taxonomy. Smoke tables expose these fields but do not constitute campaign results.
 
 \subsection{Model scale and composition}
 

@@ -5,8 +5,8 @@
 The canonical public repository is:
 
 ```bash
-git clone https://github.com/jmsbooth/cortical-column-memory.git
-cd cortical-column-memory
+git clone https://github.com/jmsbooth/agentic-cortical-column-memory.git
+cd agentic-cortical-column-memory
 ./scripts/setup
 ./scripts/run_smoke
 ./scripts/analyze results/raw/ccm-smoke-v0.1.0.jsonl
@@ -32,8 +32,8 @@ Run `./scripts/build_paper` after installing Tectonic, TeX Live, or MacTeX. The 
 
 ## Registered campaign
 
-The frozen configuration is `preregistration/registered-configs/ccm-v0.1.0.json`. `./scripts/run_registered` executes it with the dependency-free adapter. The v0.1.0 protocol is frozen only after this revision; future material changes require a protocol deviation note and version increment.
+The historical original registration remains under `preregistration/registered-configs/ccm-v0.1.0.json`. The legacy symbolic `./scripts/run_registered` is intentionally **blocked** by empirical preflight because its answer-aware adapter is not a valid experimental comparison. The new prospective protocol in `preregistration/ccm-v0.2.0/` is still a draft, not a completed preregistration or a study result. Keep software SemVer separate from protocol-revision identifiers.
 
 ## Repository rename note
 
-The publication specification establishes `jmsbooth/cortical-column-memory` as canonical. GitHub repository administration is external to this local source revision; until the owner completes the rename, an existing legacy clone may still resolve through `jmsbooth/agentic-cortical-column-memory`.
+The current public repository is `jmsbooth/agentic-cortical-column-memory`. Any future rename requires updating links and release metadata in a new source commit; no rename is assumed or claimed.
